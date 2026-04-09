@@ -1,0 +1,870 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Seal Generator — Professional Official Seal Creator</title>
+
+  <!-- Google Fonts: Arabic + Latin -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cairo:wght@400;600;700&family=Cinzel:wght@400;600;700&family=EB+Garamond:ital,wght@0,400;0,700&family=Lato:wght@400;700&family=Noto+Naskh+Arabic:wght@400;500;600;700&family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Font loading overlay -->
+<div id="font-loading">
+  <div class="loader-ring"></div>
+  <p>Loading fonts…</p>
+</div>
+
+<!-- ===== HEADER ===== -->
+<header id="topbar">
+  <div id="brand">
+    <div id="brand-icon">&#9670;</div>
+    <div class="brand-text">
+      <span>Seal Generator</span>
+      <span id="brand-sub">Professional Official Seal Creator</span>
+    </div>
+  </div>
+  <div id="download-controls">
+    <select id="dl-resolution" title="Export resolution">
+      <option value="500">500 × 500 px</option>
+      <option value="1000" selected>1000 × 1000 px</option>
+      <option value="2000">2000 × 2000 px</option>
+      <option value="3000">3000 × 3000 px</option>
+    </select>
+    <select id="dl-bg" title="Background type">
+      <option value="white">White Background</option>
+      <option value="transparent">Transparent (PNG)</option>
+      <option value="current">Current Background</option>
+    </select>
+    <button id="btn-download">&#8659; Download PNG</button>
+  </div>
+</header>
+
+<!-- ===== MAIN WORKSPACE ===== -->
+<main id="workspace">
+
+  <!-- ===== LEFT: CONTROLS PANEL ===== -->
+  <aside id="controls-panel">
+
+    <!-- 1. SHAPE & SIZE -->
+    <div class="section open" data-section="shape">
+      <div class="section-header" onclick="toggleSection(this)">
+        <span><span class="section-icon">&#9632;</span>&nbsp; Shape &amp; Layout</span>
+        <span class="chevron">&#9658;</span>
+      </div>
+      <div class="section-body">
+        <div class="ctrl-row">
+          <label>Shape</label>
+          <select id="ctrl-shape">
+            <option value="circle" selected>Circle (Standard)</option>
+            <option value="oval">Oval / Ellipse</option>
+            <option value="rect">Rounded Rectangle</option>
+          </select>
+        </div>
+        <div class="ctrl-row">
+          <label>Preview Size</label>
+          <div class="range-wrap">
+            <input type="range" id="ctrl-size" min="300" max="600" value="480" step="10">
+            <span class="range-val" id="ctrl-size-val">480</span>
+          </div>
+        </div>
+        <div class="ctrl-row">
+          <label>Inner Padding</label>
+          <div class="range-wrap">
+            <input type="range" id="ctrl-padding" min="0" max="30" value="8" step="1">
+            <span class="range-val" id="ctrl-padding-val">8</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2. RINGS -->
+    <div class="section open" data-section="rings">
+      <div class="section-header" onclick="toggleSection(this)">
+        <span><span class="section-icon">&#9711;</span>&nbsp; Rings &amp; Borders</span>
+        <span class="chevron">&#9658;</span>
+      </div>
+      <div class="section-body">
+
+        <div class="ring-group">
+          <div class="ring-group-title">Outer Ring</div>
+          <div class="ctrl-row">
+            <label>Visible</label>
+            <label class="flex gap-1 items-center">
+              <input type="checkbox" id="ctrl-outer-visible" checked> Show
+            </label>
+          </div>
+          <div class="ctrl-row">
+            <label>Color</label>
+            <div class="ctrl-pair">
+              <input type="color" id="ctrl-outer-color" value="#c8a84b">
+              <input type="text" id="ctrl-outer-color-hex" value="#c8a84b" style="max-width:80px">
+            </div>
+          </div>
+          <div class="ctrl-row">
+            <label>Thickness</label>
+            <div class="range-wrap">
+              <input type="range" id="ctrl-outer-thickness" min="1" max="20" value="5">
+              <span class="range-val" id="ctrl-outer-thickness-val">5</span>
+            </div>
+          </div>
+          <div class="ctrl-row">
+            <label>Style</label>
+            <select id="ctrl-outer-style">
+              <option value="solid" selected>Solid</option>
+              <option value="double">Double</option>
+              <option value="dashed">Dashed</option>
+              <option value="dotted">Dotted</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="ring-group">
+          <div class="ring-group-title">Middle Ring (Text Track)</div>
+          <div class="ctrl-row">
+            <label>Visible</label>
+            <label class="flex gap-1 items-center">
+              <input type="checkbox" id="ctrl-middle-visible" checked> Show
+            </label>
+          </div>
+          <div class="ctrl-row">
+            <label>Color</label>
+            <div class="ctrl-pair">
+              <input type="color" id="ctrl-middle-color" value="#c8a84b">
+              <input type="text" id="ctrl-middle-color-hex" value="#c8a84b" style="max-width:80px">
+            </div>
+          </div>
+          <div class="ctrl-row">
+            <label>Thickness</label>
+            <div class="range-wrap">
+              <input type="range" id="ctrl-middle-thickness" min="1" max="12" value="2">
+              <span class="range-val" id="ctrl-middle-thickness-val">2</span>
+            </div>
+          </div>
+          <div class="ctrl-row">
+            <label>Style</label>
+            <select id="ctrl-middle-style">
+              <option value="solid" selected>Solid</option>
+              <option value="double">Double</option>
+              <option value="dashed">Dashed</option>
+              <option value="dotted">Dotted</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="ring-group">
+          <div class="ring-group-title">Inner Ring</div>
+          <div class="ctrl-row">
+            <label>Visible</label>
+            <label class="flex gap-1 items-center">
+              <input type="checkbox" id="ctrl-inner-visible" checked> Show
+            </label>
+          </div>
+          <div class="ctrl-row">
+            <label>Color</label>
+            <div class="ctrl-pair">
+              <input type="color" id="ctrl-inner-color" value="#c8a84b">
+              <input type="text" id="ctrl-inner-color-hex" value="#c8a84b" style="max-width:80px">
+            </div>
+          </div>
+          <div class="ctrl-row">
+            <label>Thickness</label>
+            <div class="range-wrap">
+              <input type="range" id="ctrl-inner-thickness" min="1" max="12" value="2">
+              <span class="range-val" id="ctrl-inner-thickness-val">2</span>
+            </div>
+          </div>
+          <div class="ctrl-row">
+            <label>Style</label>
+            <select id="ctrl-inner-style">
+              <option value="solid" selected>Solid</option>
+              <option value="double">Double</option>
+              <option value="dashed">Dashed</option>
+              <option value="dotted">Dotted</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="ctrl-divider"></div>
+        <div class="sub-label">Ring Lane Spacing</div>
+        <div class="ctrl-row">
+          <label>Outer Lane</label>
+          <div class="range-wrap">
+            <input type="range" id="ctrl-outer-gap" min="10" max="80" value="30" step="1">
+            <span class="range-val" id="ctrl-outer-gap-val">30</span>
+          </div>
+        </div>
+        <div class="ctrl-row" style="padding-left:0">
+          <label style="font-size:11px;color:#aaa;padding-left:4px">Gap: outer↔middle rings</label>
+        </div>
+        <div class="ctrl-row">
+          <label>Inner Lane</label>
+          <div class="range-wrap">
+            <input type="range" id="ctrl-inner-gap" min="10" max="80" value="20" step="1">
+            <span class="range-val" id="ctrl-inner-gap-val">20</span>
+          </div>
+        </div>
+        <div class="ctrl-row" style="padding-left:0">
+          <label style="font-size:11px;color:#aaa;padding-left:4px">Gap: middle↔inner rings</label>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- 3. TOP ARC TEXT -->
+    <div class="section open" data-section="toptext">
+      <div class="section-header" onclick="toggleSection(this)">
+        <span><span class="section-icon">&#8679;</span>&nbsp; Top Arc Text</span>
+        <span class="chevron">&#9658;</span>
+      </div>
+      <div class="section-body">
+        <div class="ctrl-row">
+          <label>Text</label>
+          <textarea id="ctrl-top-text" rows="2">Ramz Technology</textarea>
+        </div>
+        <div class="ctrl-row">
+          <label>Ring Lane</label>
+          <select id="ctrl-top-lane">
+            <option value="outer" selected>Outer Lane (outer ↔ middle)</option>
+            <option value="inner">Inner Lane (middle ↔ inner)</option>
+          </select>
+        </div>
+        <div class="ctrl-row">
+          <label>Direction</label>
+          <select id="ctrl-top-dir">
+            <option value="ltr" selected>LTR (English)</option>
+            <option value="rtl">RTL (Arabic)</option>
+          </select>
+        </div>
+        <div class="ctrl-row">
+          <label>Font</label>
+          <select id="ctrl-top-font">
+            <option value="EB Garamond" selected>EB Garamond</option>
+            <option value="Cinzel">Cinzel (Formal)</option>
+            <option value="Times New Roman">Times New Roman</option>
+            <option value="Georgia">Georgia</option>
+            <option value="Roboto">Roboto</option>
+            <option value="Lato">Lato</option>
+            <option value="Arial">Arial</option>
+            <option value="Amiri">Amiri (Arabic/Latin)</option>
+            <option value="Cairo">Cairo (Arabic/Latin)</option>
+            <option value="Noto Naskh Arabic">Noto Naskh Arabic</option>
+          </select>
+        </div>
+        <div class="ctrl-row">
+          <label>Weight</label>
+          <select id="ctrl-top-weight">
+            <option value="400">Regular (400)</option>
+            <option value="600">SemiBold (600)</option>
+            <option value="700" selected>Bold (700)</option>
+          </select>
+        </div>
+        <div class="ctrl-row">
+          <label>Size (px)</label>
+          <div class="range-wrap">
+            <input type="range" id="ctrl-top-size" min="8" max="36" value="17" step="1">
+            <span class="range-val" id="ctrl-top-size-val">17</span>
+          </div>
+        </div>
+        <div class="ctrl-row">
+          <label>Color</label>
+          <div class="ctrl-pair">
+            <input type="color" id="ctrl-top-color" value="#c8a84b">
+            <input type="text" id="ctrl-top-color-hex" value="#c8a84b" style="max-width:80px">
+          </div>
+        </div>
+        <div class="ctrl-row">
+          <label>Radius Offset</label>
+          <div class="range-wrap">
+            <input type="range" id="ctrl-top-radius-offset" min="-30" max="30" value="0" step="1">
+            <span class="range-val" id="ctrl-top-radius-offset-val">0</span>
+          </div>
+        </div>
+        <div class="ctrl-row">
+          <label>Letter Spacing</label>
+          <div class="range-wrap">
+            <input type="range" id="ctrl-top-spacing" min="0" max="20" value="3" step="1">
+            <span class="range-val" id="ctrl-top-spacing-val">3</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 4. BOTTOM ARC TEXT -->
+    <div class="section open" data-section="bottomtext">
+      <div class="section-header" onclick="toggleSection(this)">
+        <span><span class="section-icon">&#8681;</span>&nbsp; Bottom Arc Text</span>
+        <span class="chevron">&#9658;</span>
+      </div>
+      <div class="section-body">
+        <div class="ctrl-row">
+          <label>Text</label>
+          <textarea id="ctrl-bottom-text" rows="2" dir="rtl" style="text-align:right">رمز للتقنية</textarea>
+        </div>
+        <div class="ctrl-row">
+          <label>Ring Lane</label>
+          <select id="ctrl-bottom-lane">
+            <option value="outer" selected>Outer Lane (outer ↔ middle)</option>
+            <option value="inner">Inner Lane (middle ↔ inner)</option>
+          </select>
+        </div>
+        <div class="ctrl-row">
+          <label>Direction</label>
+          <select id="ctrl-bottom-dir">
+            <option value="ltr">LTR (English)</option>
+            <option value="rtl" selected>RTL (Arabic)</option>
+          </select>
+        </div>
+        <div class="ctrl-row">
+          <label>Font</label>
+          <select id="ctrl-bottom-font">
+            <option value="EB Garamond">EB Garamond</option>
+            <option value="Cinzel">Cinzel (Formal)</option>
+            <option value="Times New Roman">Times New Roman</option>
+            <option value="Georgia">Georgia</option>
+            <option value="Roboto">Roboto</option>
+            <option value="Lato">Lato</option>
+            <option value="Arial">Arial</option>
+            <option value="Amiri" selected>Amiri (Arabic/Latin)</option>
+            <option value="Cairo">Cairo (Arabic/Latin)</option>
+            <option value="Noto Naskh Arabic">Noto Naskh Arabic</option>
+          </select>
+        </div>
+        <div class="ctrl-row">
+          <label>Weight</label>
+          <select id="ctrl-bottom-weight">
+            <option value="400">Regular (400)</option>
+            <option value="600">SemiBold (600)</option>
+            <option value="700" selected>Bold (700)</option>
+          </select>
+        </div>
+        <div class="ctrl-row">
+          <label>Size (px)</label>
+          <div class="range-wrap">
+            <input type="range" id="ctrl-bottom-size" min="8" max="36" value="18" step="1">
+            <span class="range-val" id="ctrl-bottom-size-val">18</span>
+          </div>
+        </div>
+        <div class="ctrl-row">
+          <label>Color</label>
+          <div class="ctrl-pair">
+            <input type="color" id="ctrl-bottom-color" value="#c8a84b">
+            <input type="text" id="ctrl-bottom-color-hex" value="#c8a84b" style="max-width:80px">
+          </div>
+        </div>
+        <div class="ctrl-row">
+          <label>Radius Offset</label>
+          <div class="range-wrap">
+            <input type="range" id="ctrl-bottom-radius-offset" min="-30" max="30" value="0" step="1">
+            <span class="range-val" id="ctrl-bottom-radius-offset-val">0</span>
+          </div>
+        </div>
+        <div class="ctrl-row">
+          <label>Letter Spacing</label>
+          <div class="range-wrap">
+            <input type="range" id="ctrl-bottom-spacing" min="0" max="20" value="3" step="1">
+            <span class="range-val" id="ctrl-bottom-spacing-val">3</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 5. SEPARATORS -->
+    <div class="section" data-section="separators">
+      <div class="section-header" onclick="toggleSection(this)">
+        <span><span class="section-icon">&#10022;</span>&nbsp; Separators &amp; Decorators</span>
+        <span class="chevron">&#9658;</span>
+      </div>
+      <div class="section-body">
+        <div class="sub-label">Top Arc Separator</div>
+        <div class="ctrl-row">
+          <label>Symbol</label>
+          <div id="sep-top-grid" class="sep-grid flex gap-1" style="flex-wrap:wrap">
+            <button class="sep-btn active" data-sep-top="★">★</button>
+            <button class="sep-btn" data-sep-top="•">•</button>
+            <button class="sep-btn" data-sep-top="◆">◆</button>
+            <button class="sep-btn" data-sep-top="✦">✦</button>
+            <button class="sep-btn" data-sep-top="❋">❋</button>
+            <button class="sep-btn" data-sep-top="⬥">⬥</button>
+            <button class="sep-btn" data-sep-top="✿">✿</button>
+            <button class="sep-btn" data-sep-top="⊕">⊕</button>
+            <button class="sep-btn" data-sep-top="">—</button>
+          </div>
+        </div>
+        <div class="ctrl-row">
+          <label>Count</label>
+          <div class="range-wrap">
+            <input type="range" id="ctrl-sep-top-count" min="0" max="5" value="1" step="1">
+            <span class="range-val" id="ctrl-sep-top-count-val">1</span>
+          </div>
+        </div>
+
+        <div class="ctrl-divider"></div>
+
+        <div class="sub-label">Bottom Arc Separator</div>
+        <div class="ctrl-row">
+          <label>Symbol</label>
+          <div id="sep-bottom-grid" class="sep-grid flex gap-1" style="flex-wrap:wrap">
+            <button class="sep-btn active" data-sep-bottom="★">★</button>
+            <button class="sep-btn" data-sep-bottom="•">•</button>
+            <button class="sep-btn" data-sep-bottom="◆">◆</button>
+            <button class="sep-btn" data-sep-bottom="✦">✦</button>
+            <button class="sep-btn" data-sep-bottom="❋">❋</button>
+            <button class="sep-btn" data-sep-bottom="⬥">⬥</button>
+            <button class="sep-btn" data-sep-bottom="✿">✿</button>
+            <button class="sep-btn" data-sep-bottom="⊕">⊕</button>
+            <button class="sep-btn" data-sep-bottom="">—</button>
+          </div>
+        </div>
+        <div class="ctrl-row">
+          <label>Count</label>
+          <div class="range-wrap">
+            <input type="range" id="ctrl-sep-bottom-count" min="0" max="5" value="1" step="1">
+            <span class="range-val" id="ctrl-sep-bottom-count-val">1</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 6. CENTER LINES -->
+    <div class="section open" data-section="centerlines">
+      <div class="section-header" onclick="toggleSection(this)">
+        <span><span class="section-icon">&#9776;</span>&nbsp; Center Text</span>
+        <span class="chevron">&#9658;</span>
+      </div>
+      <div class="section-body">
+
+        <!-- Line 1 -->
+        <div class="center-line-block">
+          <div class="center-line-num">Line 1 — Organization Name</div>
+          <div class="ctrl-row">
+            <label>Text</label>
+            <input type="text" id="ctrl-c0-text" value="Ramz Technology">
+          </div>
+          <div class="ctrl-row">
+            <label>Font</label>
+            <select id="ctrl-c0-font">
+              <option value="EB Garamond" selected>EB Garamond</option>
+              <option value="Cinzel">Cinzel</option>
+              <option value="Times New Roman">Times New Roman</option>
+              <option value="Georgia">Georgia</option>
+              <option value="Roboto">Roboto</option>
+              <option value="Lato">Lato</option>
+              <option value="Amiri">Amiri</option>
+              <option value="Cairo">Cairo</option>
+              <option value="Noto Naskh Arabic">Noto Naskh Arabic</option>
+            </select>
+          </div>
+          <div class="ctrl-row">
+            <label>Weight</label>
+            <select id="ctrl-c0-weight">
+              <option value="400">Regular</option>
+              <option value="700" selected>Bold</option>
+            </select>
+          </div>
+          <div class="ctrl-row">
+            <label>Size</label>
+            <div class="range-wrap">
+              <input type="range" id="ctrl-c0-size" min="6" max="40" value="18" step="1">
+              <span class="range-val" id="ctrl-c0-size-val">18</span>
+            </div>
+          </div>
+          <div class="ctrl-row">
+            <label>Color</label>
+            <div class="ctrl-pair">
+              <input type="color" id="ctrl-c0-color" value="#1a2340">
+              <input type="text" id="ctrl-c0-color-hex" value="#1a2340" style="max-width:80px">
+            </div>
+          </div>
+        </div>
+
+        <!-- Line 2 -->
+        <div class="center-line-block">
+          <div class="center-line-num">Line 2 — Arabic Name</div>
+          <div class="ctrl-row">
+            <label>Text</label>
+            <input type="text" id="ctrl-c1-text" value="رمز للتقنية">
+          </div>
+          <div class="ctrl-row">
+            <label>Font</label>
+            <select id="ctrl-c1-font">
+              <option value="EB Garamond">EB Garamond</option>
+              <option value="Cinzel">Cinzel</option>
+              <option value="Times New Roman">Times New Roman</option>
+              <option value="Georgia">Georgia</option>
+              <option value="Roboto">Roboto</option>
+              <option value="Lato">Lato</option>
+              <option value="Amiri" selected>Amiri</option>
+              <option value="Cairo">Cairo</option>
+              <option value="Noto Naskh Arabic">Noto Naskh Arabic</option>
+            </select>
+          </div>
+          <div class="ctrl-row">
+            <label>Weight</label>
+            <select id="ctrl-c1-weight">
+              <option value="400">Regular</option>
+              <option value="700" selected>Bold</option>
+            </select>
+          </div>
+          <div class="ctrl-row">
+            <label>Size</label>
+            <div class="range-wrap">
+              <input type="range" id="ctrl-c1-size" min="6" max="32" value="12" step="1">
+              <span class="range-val" id="ctrl-c1-size-val">12</span>
+            </div>
+          </div>
+          <div class="ctrl-row">
+            <label>Color</label>
+            <div class="ctrl-pair">
+              <input type="color" id="ctrl-c1-color" value="#1a2340">
+              <input type="text" id="ctrl-c1-color-hex" value="#1a2340" style="max-width:80px">
+            </div>
+          </div>
+        </div>
+
+        <!-- Line 3 -->
+        <div class="center-line-block">
+          <div class="center-line-num">Line 3 — Subtitle / Tagline</div>
+          <div class="ctrl-row">
+            <label>Text</label>
+            <input type="text" id="ctrl-c2-text" value="Software &amp; AI Solutions">
+          </div>
+          <div class="ctrl-row">
+            <label>Font</label>
+            <select id="ctrl-c2-font">
+              <option value="EB Garamond" selected>EB Garamond</option>
+              <option value="Cinzel">Cinzel</option>
+              <option value="Times New Roman">Times New Roman</option>
+              <option value="Georgia">Georgia</option>
+              <option value="Roboto">Roboto</option>
+              <option value="Lato">Lato</option>
+              <option value="Amiri">Amiri</option>
+              <option value="Cairo">Cairo</option>
+              <option value="Noto Naskh Arabic">Noto Naskh Arabic</option>
+            </select>
+          </div>
+          <div class="ctrl-row">
+            <label>Weight</label>
+            <select id="ctrl-c2-weight">
+              <option value="400" selected>Regular</option>
+              <option value="700">Bold</option>
+            </select>
+          </div>
+          <div class="ctrl-row">
+            <label>Size</label>
+            <div class="range-wrap">
+              <input type="range" id="ctrl-c2-size" min="6" max="32" value="14" step="1">
+              <span class="range-val" id="ctrl-c2-size-val">14</span>
+            </div>
+          </div>
+          <div class="ctrl-row">
+            <label>Color</label>
+            <div class="ctrl-pair">
+              <input type="color" id="ctrl-c2-color" value="#1a2340">
+              <input type="text" id="ctrl-c2-color-hex" value="#1a2340" style="max-width:80px">
+            </div>
+          </div>
+        </div>
+
+        <!-- Line 4 -->
+        <div class="center-line-block">
+          <div class="center-line-num">Line 4 — Year / Registration</div>
+          <div class="ctrl-row">
+            <label>Text</label>
+            <input type="text" id="ctrl-c3-text" value="CR: 1010101010">
+          </div>
+          <div class="ctrl-row">
+            <label>Font</label>
+            <select id="ctrl-c3-font">
+              <option value="EB Garamond">EB Garamond</option>
+              <option value="Cinzel">Cinzel</option>
+              <option value="Times New Roman">Times New Roman</option>
+              <option value="Georgia">Georgia</option>
+              <option value="Roboto" selected>Roboto</option>
+              <option value="Lato">Lato</option>
+              <option value="Amiri">Amiri</option>
+              <option value="Cairo">Cairo</option>
+              <option value="Noto Naskh Arabic">Noto Naskh Arabic</option>
+            </select>
+          </div>
+          <div class="ctrl-row">
+            <label>Weight</label>
+            <select id="ctrl-c3-weight">
+              <option value="400" selected>Regular</option>
+              <option value="700">Bold</option>
+            </select>
+          </div>
+          <div class="ctrl-row">
+            <label>Size</label>
+            <div class="range-wrap">
+              <input type="range" id="ctrl-c3-size" min="6" max="28" value="11" step="1">
+              <span class="range-val" id="ctrl-c3-size-val">11</span>
+            </div>
+          </div>
+          <div class="ctrl-row">
+            <label>Color</label>
+            <div class="ctrl-pair">
+              <input type="color" id="ctrl-c3-color" value="#7a7a7a">
+              <input type="text" id="ctrl-c3-color-hex" value="#7a7a7a" style="max-width:80px">
+            </div>
+          </div>
+        </div>
+
+        <div class="ctrl-row">
+          <label>Line Spacing</label>
+          <div class="range-wrap">
+            <input type="range" id="ctrl-line-spacing" min="0.8" max="3.0" value="1.6" step="0.1">
+            <span class="range-val" id="ctrl-line-spacing-val">1.6</span>
+          </div>
+        </div>
+        <div class="ctrl-row">
+          <label>Y Offset</label>
+          <div class="range-wrap">
+            <input type="range" id="ctrl-center-y" min="-100" max="100" value="0" step="1">
+            <span class="range-val" id="ctrl-center-y-val">0</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- 7. LOGO / EMBLEM -->
+    <div class="section open" data-section="logo">
+      <div class="section-header" onclick="toggleSection(this)">
+        <span><span class="section-icon">&#9744;</span>&nbsp; Logo &amp; Emblem</span>
+        <span class="chevron">&#9658;</span>
+      </div>
+      <div class="section-body">
+
+        <div class="sub-label">Upload Logo</div>
+        <div class="upload-area" id="logo-upload-area">
+          <input type="file" id="ctrl-logo-upload" accept="image/*">
+          <img id="logo-preview-img" class="upload-preview" alt="Logo preview">
+          <div class="upload-area-text" id="logo-upload-text">
+            Click to upload logo<br>
+            <small style="color:#aaa">PNG, JPG, SVG supported</small>
+          </div>
+          <button id="btn-remove-logo" type="button">&#10005; Remove</button>
+        </div>
+
+        <div class="ctrl-row mt-2">
+          <label>Logo Size</label>
+          <div class="range-wrap">
+            <input type="range" id="ctrl-logo-size" min="10" max="200" value="70" step="5">
+            <span class="range-val" id="ctrl-logo-size-val">70</span>
+          </div>
+        </div>
+        <div class="ctrl-row">
+          <label>Opacity</label>
+          <div class="range-wrap">
+            <input type="range" id="ctrl-logo-opacity" min="10" max="100" value="100" step="5">
+            <span class="range-val" id="ctrl-logo-opacity-val">100</span>
+          </div>
+        </div>
+        <div class="ctrl-row">
+          <label>Y Offset</label>
+          <div class="range-wrap">
+            <input type="range" id="ctrl-logo-y" min="-80" max="80" value="0" step="2">
+            <span class="range-val" id="ctrl-logo-y-val">0</span>
+          </div>
+        </div>
+
+        <div class="ctrl-divider"></div>
+        <div class="sub-label">Built-in Emblem</div>
+
+        <div class="ctrl-row">
+          <label>Emblem</label>
+          <select id="ctrl-emblem-type">
+            <option value="none">None</option>
+            <option value="star" selected>Star</option>
+            <option value="eagle">Eagle</option>
+            <option value="crescent">Crescent Moon</option>
+            <option value="scale">Scale of Justice</option>
+            <option value="diamond">Diamond</option>
+            <option value="shield">Shield</option>
+            <option value="crown">Crown</option>
+          </select>
+        </div>
+        <div class="ctrl-row">
+          <label>Emblem Color</label>
+          <div class="ctrl-pair">
+            <input type="color" id="ctrl-emblem-color" value="#c8a84b">
+            <input type="text" id="ctrl-emblem-color-hex" value="#c8a84b" style="max-width:80px">
+          </div>
+        </div>
+        <div class="ctrl-row">
+          <label>Emblem Size</label>
+          <div class="range-wrap">
+            <input type="range" id="ctrl-emblem-size" min="10" max="120" value="32" step="2">
+            <span class="range-val" id="ctrl-emblem-size-val">32</span>
+          </div>
+        </div>
+        <div class="ctrl-row">
+          <label>Y Offset</label>
+          <div class="range-wrap">
+            <input type="range" id="ctrl-emblem-y" min="-80" max="80" value="-18" step="2">
+            <span class="range-val" id="ctrl-emblem-y-val">-18</span>
+          </div>
+        </div>
+        <div class="ctrl-row">
+          <label>Show Circle</label>
+          <label class="flex gap-1 items-center">
+            <input type="checkbox" id="ctrl-emblem-circle"> Behind Emblem
+          </label>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- 8. COLORS & THEMES -->
+    <div class="section open" data-section="themes">
+      <div class="section-header" onclick="toggleSection(this)">
+        <span><span class="section-icon">&#9632;</span>&nbsp; Colors &amp; Themes</span>
+        <span class="chevron">&#9658;</span>
+      </div>
+      <div class="section-body">
+
+        <div class="sub-label">Quick Themes</div>
+        <div id="theme-grid">
+          <div class="theme-pill gold active" data-theme="gold">Gold</div>
+          <div class="theme-pill navy" data-theme="navy">Navy</div>
+          <div class="theme-pill red" data-theme="red">Red</div>
+          <div class="theme-pill black" data-theme="black">Black</div>
+          <div class="theme-pill green" data-theme="green">Green</div>
+          <div class="theme-pill purple" data-theme="purple">Purple</div>
+          <div class="theme-pill maroon" data-theme="maroon">Maroon</div>
+          <div class="theme-pill custom" data-theme="custom">Custom</div>
+        </div>
+
+        <div class="ctrl-divider"></div>
+        <div class="sub-label">Background</div>
+
+        <div class="ctrl-row">
+          <label>Transparent</label>
+          <label class="flex gap-1 items-center">
+            <input type="checkbox" id="ctrl-bg-transparent"> No background
+          </label>
+        </div>
+        <div class="ctrl-row">
+          <label>Background</label>
+          <div class="ctrl-pair">
+            <input type="color" id="ctrl-bg-color" value="#ffffff">
+            <input type="text" id="ctrl-bg-color-hex" value="#ffffff" style="max-width:80px">
+          </div>
+        </div>
+
+        <div class="ctrl-divider"></div>
+        <div class="sub-label">Stamp Ink Color</div>
+        <div class="ctrl-row">
+          <label>Apply Tint</label>
+          <label class="flex gap-1 items-center">
+            <input type="checkbox" id="ctrl-stamp-tint"> Enable
+          </label>
+        </div>
+        <div class="ctrl-row">
+          <label>Ink Color</label>
+          <select id="ctrl-stamp-color">
+            <option value="#c0392b">Official Red</option>
+            <option value="#1a5276">Official Blue</option>
+            <option value="#1a1a1a">Official Black</option>
+            <option value="#c8a84b" selected>Gold</option>
+            <option value="#1a4035">Official Green</option>
+          </select>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- 9. ADVANCED -->
+    <div class="section" data-section="advanced">
+      <div class="section-header" onclick="toggleSection(this)">
+        <span><span class="section-icon">&#9881;</span>&nbsp; Advanced Options</span>
+        <span class="chevron">&#9658;</span>
+      </div>
+      <div class="section-body">
+        <div class="ctrl-row">
+          <label>Rotation</label>
+          <div class="range-wrap">
+            <input type="range" id="ctrl-rotation" min="0" max="360" value="0" step="1">
+            <span class="range-val" id="ctrl-rotation-val">0°</span>
+          </div>
+        </div>
+        <div class="ctrl-row">
+          <label>Center Divider</label>
+          <label class="flex gap-1 items-center">
+            <input type="checkbox" id="ctrl-center-divider"> Horizontal line
+          </label>
+        </div>
+        <div class="ctrl-row">
+          <label>Divider Color</label>
+          <div class="ctrl-pair">
+            <input type="color" id="ctrl-divider-color" value="#c8a84b">
+            <input type="text" id="ctrl-divider-color-hex" value="#c8a84b" style="max-width:80px">
+          </div>
+        </div>
+        <div class="ctrl-row">
+          <label>Outer Dots</label>
+          <label class="flex gap-1 items-center">
+            <input type="checkbox" id="ctrl-outer-dots"> Decorative dots ring
+          </label>
+        </div>
+        <div class="ctrl-row">
+          <label>Dot Count</label>
+          <div class="range-wrap">
+            <input type="range" id="ctrl-dot-count" min="12" max="72" value="36" step="4">
+            <span class="range-val" id="ctrl-dot-count-val">36</span>
+          </div>
+        </div>
+        <div class="ctrl-row">
+          <label>Dot Color</label>
+          <div class="ctrl-pair">
+            <input type="color" id="ctrl-dot-color" value="#c8a84b">
+            <input type="text" id="ctrl-dot-color-hex" value="#c8a84b" style="max-width:80px">
+          </div>
+        </div>
+        <div class="ctrl-row">
+          <label>Watermark</label>
+          <input type="text" id="ctrl-watermark" placeholder="e.g. CONFIDENTIAL" style="font-size:11px">
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom padding -->
+    <div style="height:32px"></div>
+
+  </aside>
+
+  <!-- ===== RIGHT: PREVIEW PANEL ===== -->
+  <section id="preview-panel">
+    <div id="canvas-bg-hint">Preview</div>
+    <div id="canvas-wrapper">
+      <canvas id="seal-canvas"></canvas>
+    </div>
+    <div id="preview-toolbar">
+      <button class="preview-btn" id="btn-zoom-in" title="Zoom in">&#43; Zoom</button>
+      <button class="preview-btn" id="btn-zoom-out" title="Zoom out">&#8722; Zoom</button>
+      <button class="preview-btn" id="btn-reset-zoom" title="Reset zoom">100%</button>
+      <span style="width:1px;background:#ddd;height:16px;display:inline-block;margin:0 2px"></span>
+      <button class="preview-btn" id="btn-toggle-bg" title="Toggle preview background">&#9632; BG</button>
+    </div>
+  </section>
+
+</main>
+
+<!-- Status bar -->
+<div id="status-bar">
+  <span id="status-shape">&#11044; Circle</span>
+  <span id="status-size">480 px</span>
+  <span id="status-fonts">Fonts loading…</span>
+</div>
+
+<script src="fonts.js"></script>
+<script src="emblems.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
